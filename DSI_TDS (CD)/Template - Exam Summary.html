@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="terminal" data-type="technical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam Summary — Template</title>
+<link rel="stylesheet" href="tds.css">
+</head>
+<body>
+<!--
+  TEMPLATE · EXAM SUMMARY  (one page)
+  Fill in the ALL-CAPS placeholders. Duplicate the <article class="page"> block
+  for multi-page documents. Switch accent/type on <html data-accent data-type>.
+  Print: Cmd/Ctrl-P → Save as PDF → A4, margins "None", background graphics ON.
+-->
+<article class="page">
+  <div class="page__body stack-lg">
+
+    <header class="cover">
+      <div class="cover__eyebrow eyebrow eyebrow--accent">CERTIFICATION BODY · TRACK NAME</div>
+      <h1 class="cover__title h1">Exam Title <span class="muted">— code NNN-NNN</span></h1>
+      <p class="cover__lede lede">One or two sentences describing what this exam covers and where it sits in the path.</p>
+      <div class="stat-grid" style="--cols:4">
+        <div class="stat"><span class="stat__label label">Exam</span><span class="stat__value">NNN</span><span class="stat__note">Version / series</span></div>
+        <div class="stat"><span class="stat__label label">Questions</span><span class="stat__value">~60</span><span class="stat__note">MCQ · fill-in</span></div>
+        <div class="stat"><span class="stat__label label">Time</span><span class="stat__value">90<span class="stat__unit">min</span></span><span class="stat__note">Hard timer</span></div>
+        <div class="stat"><span class="stat__label label">Topics</span><span class="stat__value">4</span><span class="stat__note">Sections NNN–NNN</span></div>
+      </div>
+    </header>
+
+    <section>
+      <div class="section-head"><h2 class="h2">Topic Name</h2><span class="eyebrow">weight NN</span></div>
+      <div class="objective">
+        <div class="objective__head"><span class="objective__code">NNN.1</span><span class="objective__title">Objective title</span><span class="weight">weight N</span></div>
+        <p class="objective__desc">What to know, with the key commands inline: <code class="tok">cmd</code> <code class="tok">cmd</code> <code class="tok">cmd</code>.</p>
+      </div>
+      <div class="objective">
+        <div class="objective__head"><span class="objective__code">NNN.2</span><span class="objective__title">Objective title</span><span class="weight">weight N</span></div>
+        <p class="objective__desc">Description here with <code class="tok">files</code> and <code class="tok">paths</code>.</p>
+      </div>
+    </section>
+
+    <div class="callout"><span class="callout__label label">Note</span>A short, useful reminder for exam day or study cadence.</div>
+
+  </div>
+  <footer class="runfoot">
+    <span class="label">Prepared by NAME · with Claude · DATE</span>
+    <span class="label">Page 1 of 1</span>
+  </footer>
+</article>
+</body>
+</html>

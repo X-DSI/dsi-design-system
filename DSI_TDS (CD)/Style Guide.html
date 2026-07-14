@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="terminal" data-type="technical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TDS — Technical Document System · Style Guide</title>
+<link rel="stylesheet" href="tds.css">
+<style>
+  /* Controls only — not part of the system, hidden on print */
+  .controls{
+    position: fixed; top: 12px; right: 12px; z-index: 50;
+    display: flex; gap: 16px; align-items: center;
+    background: var(--paper); border: 1px solid var(--rule-2);
+    box-shadow: 0 6px 20px rgba(0,0,0,.14);
+    padding: 8px 12px; border-radius: 6px;
+    font-family: var(--font-label); font-size: 11px;
+  }
+  .controls fieldset{ border: none; padding: 0; margin: 0; display: flex; gap: 6px; align-items: center; }
+  .controls .label{ margin-right: 2px; }
+  .controls button{
+    font: inherit; cursor: pointer; padding: 3px 9px; border-radius: 999px;
+    border: 1px solid var(--rule-2); background: var(--paper); color: var(--ink-2);
+  }
+  .controls button[aria-pressed="true"]{ background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .swatch{ display:inline-block; width:11px; height:11px; border-radius:50%; vertical-align:-1px; margin-right:5px; }
+</style>
+</head>
+<body>
+
+<div class="controls no-print">
+  <fieldset>
+    <span class="label">Accent</span>
+    <button data-set="accent" data-val="terminal" aria-pressed="true"><span class="swatch" style="background:oklch(0.55 0.11 150)"></span>Terminal</button>
+    <button data-set="accent" data-val="cobalt"><span class="swatch" style="background:oklch(0.55 0.11 255)"></span>Cobalt</button>
+    <button data-set="accent" data-val="amber"><span class="swatch" style="background:oklch(0.60 0.11 70)"></span>Amber</button>
+    <button data-set="accent" data-val="ink"><span class="swatch" style="background:oklch(0.30 0.008 60)"></span>Ink</button>
+  </fieldset>
+  <fieldset>
+    <span class="label">Type</span>
+    <button data-set="type" data-val="technical" aria-pressed="true">Technical</button>
+    <button data-set="type" data-val="editorial">Editorial</button>
+  </fieldset>
+</div>
+
+<!-- ============================ PAGE 1 ============================ -->
+<article class="page">
+  <div class="page__body stack-lg">
+
+    <!-- COVER -->
+    <header class="cover">
+      <div class="cover__eyebrow eyebrow eyebrow--accent">Technical Document System · Reference</div>
+      <h1 class="cover__title display">TDS <span class="muted">— components<br>for dense technical documents.</span></h1>
+      <p class="cover__lede lede">A print-first HTML/CSS system for exam summaries, roadmaps, timetables and study plans. One stylesheet, editable by hand, printable to full-size A4. This page is the living reference — every block below is copy-paste ready.</p>
+      <div class="stat-grid" style="--cols:4">
+        <div class="stat"><span class="stat__label label">Format</span><span class="stat__value">A4</span><span class="stat__note">210 × 297 mm · 16 mm margin</span></div>
+        <div class="stat"><span class="stat__label label">Fonts</span><span class="stat__value">2</span><span class="stat__note">Body serif + monospace</span></div>
+        <div class="stat"><span class="stat__label label">Accents</span><span class="stat__value">4</span><span class="stat__note">Swap via <span class="tok">data-accent</span></span></div>
+        <div class="stat"><span class="stat__label label">Density</span><span class="stat__value">High<span class="stat__unit"> ·10pt</span></span><span class="stat__note">Tuned for print</span></div>
+      </div>
+    </header>
+
+    <!-- TYPOGRAPHY -->
+    <section>
+      <div class="section-head"><h2 class="h2">Typography</h2><span class="eyebrow">01 · Foundations</span></div>
+      <div class="cols-2">
+        <div class="stack">
+          <div><div class="eyebrow eyebrow--accent">Eyebrow · tracked small caps</div>
+          <h1 class="h1">Heading one, tight &amp; quiet</h1></div>
+          <h2 class="h2">Heading two for sections</h2>
+          <p class="lede">A lede introduces a section in a larger, lighter weight — used sparingly at the top of a page.</p>
+          <p>Body text sits at 10&nbsp;pt in print for a dense, efficient page. Inline code such as <code class="tok">systemctl</code> and keys like <code class="tok">Ctrl-R</code> use the monospace face. Arrows carry sequence: Boot<span class="arrow"></span> shell.</p>
+        </div>
+        <div class="stack">
+          <div class="label">Type scale</div>
+          <table class="table">
+            <thead><tr><th>Token</th><th>Screen</th><th>Print</th><th>Role</th></tr></thead>
+            <tbody>
+              <tr><td class="lead">display</td><td>46px</td><td>34pt</td><td>Cover title</td></tr>
+              <tr><td class="lead">h1</td><td>30px</td><td>24pt</td><td>Page title</td></tr>
+              <tr><td class="lead">h2</td><td>19px</td><td>15pt</td><td>Section</td></tr>
+              <tr><td class="lead">lede</td><td>16px</td><td>12.5pt</td><td>Intro</td></tr>
+              <tr><td class="lead">body</td><td>13px</td><td>10pt</td><td>Prose</td></tr>
+              <tr><td class="lead">small</td><td>11px</td><td>9pt</td><td>Tables</td></tr>
+              <tr><td class="lead">micro</td><td>9px</td><td>7.5pt</td><td>Labels</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLOR -->
+    <section>
+      <div class="section-head"><h2 class="h2">Color</h2><span class="eyebrow">02 · Foundations</span></div>
+      <p class="small muted" style="margin-bottom:16px">Warm near-black ink on warm paper (saturation held under 0.02). One accent, chosen per document. All four accents share L≈0.55 / C≈0.11 — only hue changes, so weight stays constant when you switch.</p>
+      <div class="stat-grid" style="--cols:6">
+        <div class="stat"><span class="stat__label label">Paper</span><span style="display:block;height:22px;background:var(--paper);border:1px solid var(--rule)"></span><span class="stat__note">--paper</span></div>
+        <div class="stat"><span class="stat__label label">Panel</span><span style="display:block;height:22px;background:var(--paper-2);border:1px solid var(--rule)"></span><span class="stat__note">--paper-2</span></div>
+        <div class="stat"><span class="stat__label label">Ink</span><span style="display:block;height:22px;background:var(--ink)"></span><span class="stat__note">--ink</span></div>
+        <div class="stat"><span class="stat__label label">Ink 3</span><span style="display:block;height:22px;background:var(--ink-3)"></span><span class="stat__note">--ink-3</span></div>
+        <div class="stat"><span class="stat__label label">Accent</span><span style="display:block;height:22px;background:var(--accent)"></span><span class="stat__note">--accent</span></div>
+        <div class="stat"><span class="stat__label label">Soft</span><span style="display:block;height:22px;background:var(--accent-soft);border:1px solid var(--rule)"></span><span class="stat__note">--accent-soft</span></div>
+      </div>
+    </section>
+
+  </div>
+  <footer class="runfoot">
+    <span class="label">TDS · Technical Document System</span>
+    <span class="label">Page 1 of 3 — Foundations</span>
+  </footer>
+</article>
+
+<!-- ============================ PAGE 2 ============================ -->
+<article class="page">
+  <header class="runhead">
+    <span class="eyebrow eyebrow--accent">TDS · Components</span>
+    <span class="label">Data &amp; structure</span>
+  </header>
+  <div class="page__body stack-lg">
+
+    <!-- STAT GRID -->
+    <section>
+      <div class="section-head"><h2 class="h2">Stat grid</h2><span class="eyebrow">03 · Component</span></div>
+      <div class="stat-grid" style="--cols:5">
+        <div class="stat"><span class="stat__label label">Duration</span><span class="stat__value">90<span class="stat__unit">min</span></span><span class="stat__note">Hard timer · ~1.5 min/question</span></div>
+        <div class="stat"><span class="stat__label label">Questions</span><span class="stat__value">60</span><span class="stat__note">MCQ · multi · fill-in</span></div>
+        <div class="stat"><span class="stat__label label">Target</span><span class="stat__value">720<span class="stat__unit">/800</span></span><span class="stat__note">Pass mark 500/800</span></div>
+        <div class="stat"><span class="stat__label label">Retake</span><span class="stat__value">7<span class="stat__unit">/14d</span></span><span class="stat__note">After 1st / later fail</span></div>
+        <div class="stat"><span class="stat__label label">Validity</span><span class="stat__value">5<span class="stat__unit">yr</span></span><span class="stat__note">Higher tier refreshes lower</span></div>
+      </div>
+    </section>
+
+    <!-- SCHEDULE TABLE -->
+    <section>
+      <div class="section-head"><h2 class="h2">Schedule table</h2><span class="eyebrow">04 · Component</span></div>
+      <table class="table">
+        <thead><tr><th>#</th><th>Exam</th><th>Dates</th><th class="num">Wks</th><th class="num">Hrs</th><th class="num">Cost</th><th>Focus area</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="lead">Linux Essentials 010</td><td>Jun 1 → Jun 28</td><td class="num">4</td><td class="num">50</td><td class="num">$100</td><td>CLI · file ops · permissions</td></tr>
+          <tr><td>2</td><td class="lead">LPIC-1: 101</td><td>Jun 29 → Aug 23</td><td class="num">8</td><td class="num">115</td><td class="num">$165</td><td>Architecture · packages · GNU</td></tr>
+          <tr><td>3</td><td class="lead">LPIC-1: 102</td><td>Aug 24 → Oct 18</td><td class="num">8</td><td class="num">115</td><td class="num">$165</td><td>Shells · admin · networking</td></tr>
+          <tr><td>4</td><td class="lead">LPIC-2: 201</td><td>Oct 19 → Dec 6</td><td class="num">7</td><td class="num">100</td><td class="num">$165</td><td>Kernel · boot · storage</td></tr>
+          <tr class="total"><td></td><td>Totals</td><td></td><td class="num">27</td><td class="num">380</td><td class="num">$595</td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- OBJECTIVES -->
+    <section>
+      <div class="section-head"><h2 class="h2">Objective breakdown</h2><span class="eyebrow">05 · Component</span></div>
+      <div class="cols-2" style="gap:32px">
+        <div>
+          <div class="objective">
+            <div class="objective__head"><span class="objective__code">101.1</span><span class="objective__title">Determine &amp; configure hardware</span><span class="weight">weight 8</span></div>
+            <p class="objective__desc">Enable devices in firmware; inspect via <code class="tok">lspci</code> <code class="tok">lsusb</code>; read <code class="tok">/proc</code> <code class="tok">/sys</code> <code class="tok">/dev</code>; manage hotplug (udev).</p>
+          </div>
+          <div class="objective">
+            <div class="objective__head"><span class="objective__code">101.2</span><span class="objective__title">Boot the system</span><span class="weight">weight 3</span></div>
+            <p class="objective__desc">BIOS vs UEFI; bootloader hand-off; SysVinit &amp; systemd init; inspect logs with <code class="tok">dmesg</code> <code class="tok">journalctl</code>.</p>
+          </div>
+        </div>
+        <div>
+          <div class="objective">
+            <div class="objective__head"><span class="objective__code">103.2</span><span class="objective__title">Process text streams</span><span class="weight">weight 26</span></div>
+            <p class="objective__desc">Transform text via <code class="tok">cat</code> <code class="tok">cut</code> <code class="tok">sort</code> <code class="tok">uniq</code> <code class="tok">sed</code> <code class="tok">tr</code> <code class="tok">wc</code>.</p>
+          </div>
+          <div class="objective">
+            <div class="objective__head"><span class="objective__code">104.1</span><span class="objective__title">Create filesystems</span><span class="weight">weight 15</span></div>
+            <p class="objective__desc">Partition with <code class="tok">fdisk</code> <code class="tok">parted</code>; build with <code class="tok">mkfs</code>; ext4, XFS, Btrfs; manage swap.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  <footer class="runfoot">
+    <span class="label">TDS · Technical Document System</span>
+    <span class="label">Page 2 of 3 — Data &amp; structure</span>
+  </footer>
+</article>
+
+<!-- ============================ PAGE 3 ============================ -->
+<article class="page">
+  <header class="runhead">
+    <span class="eyebrow eyebrow--accent">TDS · Components</span>
+    <span class="label">Guidance &amp; time</span>
+  </header>
+  <div class="page__body stack-lg">
+
+    <!-- TACTICS -->
+    <section>
+      <div class="section-head"><h2 class="h2">Numbered tactics</h2><span class="eyebrow">06 · Component</span></div>
+      <ol class="tactics" style="--cols:2">
+        <li class="tactic"><div class="tactic__body"><span class="tactic__title">Lab over reading.</span> 60% of weekly hours go to hands-on work in VMs. Reading alone caps you at ~70%.<span class="tactic__hint">snapshot before every experiment</span></div></li>
+        <li class="tactic"><div class="tactic__body"><span class="tactic__title">Two distros, always.</span> Every command tested on Ubuntu and Rocky — LPI mixes both families.<span class="tactic__hint">apt vs. dnf · systemd subtleties</span></div></li>
+        <li class="tactic"><div class="tactic__body"><span class="tactic__title">Read the objectives weekly.</span> The PDF objectives are the exam blueprint. Cross off every line.<span class="tactic__hint">lpi.org → certifications</span></div></li>
+        <li class="tactic"><div class="tactic__body"><span class="tactic__title">man pages, not Google.</span> Exam day has no internet — only recall and the <code class="tok">man</code> command.<span class="tactic__hint">try apropos · info · --help</span></div></li>
+      </ol>
+    </section>
+
+    <!-- CALLOUTS + CHECKLIST -->
+    <section>
+      <div class="section-head"><h2 class="h2">Callouts &amp; checklist</h2><span class="eyebrow">07 · Component</span></div>
+      <div class="cols-2">
+        <div class="stack">
+          <div class="callout"><span class="callout__label label">Note</span>Buy each voucher only when ~3 weeks from sitting — they expire 12 months from purchase, no refunds.</div>
+          <div class="callout callout--warn"><span class="callout__label label">Don't</span>Don't sit underprepared. If timed practice &lt; 85% the week before, push the exam by 7 days.</div>
+          <div class="callout callout--muted"><span class="callout__label label">Aside</span>Journal every command in dated plain text — it becomes your own cheat sheet.</div>
+        </div>
+        <div>
+          <div class="label" style="margin-bottom:10px">Pre-exam checklist</div>
+          <ul class="checklist">
+            <li>Timed practice ≥ 85% two runs in a row</li>
+            <li>All objective lines crossed off</li>
+            <li>Both distros exercised (apt + dnf)</li>
+            <li>Voucher purchased, seat booked</li>
+            <li>ID and confirmation printed</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMETABLE -->
+    <section>
+      <div class="section-head"><h2 class="h2">Weekly timetable</h2><span class="eyebrow">08 · Component</span></div>
+      <div class="timetable" style="--days:7">
+        <div class="tt-corner"></div>
+        <div class="tt-day">Mon</div><div class="tt-day">Tue</div><div class="tt-day">Wed</div><div class="tt-day">Thu</div><div class="tt-day">Fri</div><div class="tt-day">Sat</div><div class="tt-day">Sun</div>
+        <div class="tt-time">AM</div>
+        <div class="tt-cell tt-cell--fill"><strong>Theory</strong><br>Ch. 3</div>
+        <div class="tt-cell tt-cell--fill"><strong>Theory</strong><br>Ch. 4</div>
+        <div class="tt-cell">—</div>
+        <div class="tt-cell tt-cell--fill"><strong>Theory</strong><br>Ch. 5</div>
+        <div class="tt-cell">—</div>
+        <div class="tt-cell tt-cell--fill"><strong>Lab</strong><br>2h</div>
+        <div class="tt-cell">Rest</div>
+        <div class="tt-time">PM</div>
+        <div class="tt-cell tt-cell--fill"><strong>Lab</strong><br>VM</div>
+        <div class="tt-cell tt-cell--fill"><strong>Lab</strong><br>VM</div>
+        <div class="tt-cell tt-cell--fill"><strong>Lab</strong><br>VM</div>
+        <div class="tt-cell tt-cell--fill"><strong>Lab</strong><br>VM</div>
+        <div class="tt-cell tt-cell--fill"><strong>Review</strong></div>
+        <div class="tt-cell tt-cell--fill"><strong>Practice</strong><br>timed</div>
+        <div class="tt-cell">Rest</div>
+      </div>
+    </section>
+
+  </div>
+  <footer class="runfoot">
+    <span class="label">TDS · Technical Document System</span>
+    <span class="label">Page 3 of 3 — Guidance &amp; time</span>
+  </footer>
+</article>
+
+<script>
+  document.querySelectorAll('.controls button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var set = btn.dataset.set, val = btn.dataset.val;
+      document.documentElement.setAttribute('data-' + set, val);
+      btn.parentElement.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b === btn); });
+    });
+  });
+</script>
+</body>
+</html>
